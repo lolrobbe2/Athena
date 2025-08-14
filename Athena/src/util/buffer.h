@@ -3,6 +3,14 @@
 #define BUFFER
 #include <vector>
 #include <type_traits>
+#include <cstdint>
+#include <cstring>
+#include <malloc.h>
+
+#ifdef __linux__
+#include <safe_str_lib.h>
+#include <safe_mem_lib.h>
+#endif
 
 namespace athena
 {
@@ -40,7 +48,7 @@ namespace athena
         static constexpr bool value = type::value;
     };
 
-	class buffer 
+	class buffer
 	{
 	public:
 #pragma region write
@@ -117,10 +125,10 @@ namespace athena
             else
                 memcpy_s(reinterpret_cast<char*>(p_struct), structSize, p_src, structSize);
 
-            
+
             delete[] p_src;
             return *p_struct;
-            
+
         }
 
         template<typename T>

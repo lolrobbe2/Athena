@@ -128,6 +128,14 @@ project "Athena"
             optimize "On"
 
     filter "system:linux"
+        links
+	    {
+	        "safec"
+	    }
+        includedirs
+        {
+            "/usr/include/safeclib"
+        }
         filter "configurations:debug"
             symbols "On"
         filter "configurations:release"
@@ -179,6 +187,14 @@ project "sandbox"
             optimize "On"
 
     filter "system:linux"
+        links
+	    {
+	        "safec"
+	    }
+        includedirs
+        {
+            "/usr/include/safeclib"
+        }
         filter "configurations:debug"
             symbols "On"
         filter "configurations:release"

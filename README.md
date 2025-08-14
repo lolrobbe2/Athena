@@ -26,6 +26,9 @@ Athena is ideal for developers who need a high-performance, flexible solution fo
 ```
 to build run BUILD.bat or BUILD.sh.
 this just runs the python build.py script for convenience.
+
+on Linux, ensure libsafec is installed:
+sudo apt install libsafec-dev
 ```
 [more info](build.md)
 ## 2) example:
