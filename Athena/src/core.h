@@ -2,11 +2,17 @@
 #ifndef CORE
 #define CORE
 	#ifdef AT_CPP_API
-		#ifdef AT_BUILD_DLL
-		#define AT_API __declspec(dllexport)
+		#if defined(_WIN32) || defined(_WIN64)
+			#ifdef AT_BUILD_DLL
+			#define AT_API __declspec(dllexport)
+			#else
+			#define AT_API __declspec(dllimport)
+			#endif // AT_BUILD_DLL
 		#else
-		#define AT_API __declspec(dllimport)
-		#endif // AT_BUILD_DLL
+			#ifdef AT_BUILD_DLL
+				#define AT_API __attribute__((visibility("default")))
+			#endif
+		#endif
 	#else
 		#define AT_API
 	#endif // AT_CPP_API
